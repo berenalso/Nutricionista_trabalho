@@ -921,3 +921,53 @@ nav a.active {
   }
 }
 
+.service-search {
+  max-width: 760px;
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--papel);
+}
+.service-search label {
+  font-weight: 700;
+}
+.service-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.service-search-row input {
+  margin: 0;
+}
+.service-search-row .btn {
+  min-width: 112px;
+  border-color: #536f49;
+  background: #536f49;
+  color: #fff;
+  border-radius: 8px;
+}
+.service-search-row .btn:hover {
+  background: #405b38;
+}
+#resultCount {
+  min-height: 1.3em;
+  margin: 10px 0 0;
+  font-size: 0.87rem;
+}
+.empty-results {
+  grid-column: 1 / -1;
+  padding: 18px;
+  border: 1px dashed var(--linha);
+  border-radius: 10px;
+  color: var(--suave);
+}
+@media (max-width: 520px) {
+  .service-search-row {
+    grid-template-columns: 1fr;
+  }
+  .service-search-row .btn {
+    width: 100%;
+  }
+}
+

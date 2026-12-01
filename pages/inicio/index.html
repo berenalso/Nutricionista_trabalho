@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Atendimento nutricional acolhedor e agendamento simulado."
+      content="Escolha um atendimento nutricional presencial ou online e veja horários disponíveis."
     />
     <title>Nutri Laranjeira | Início</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="topbar">
       <a class="brand" href="../inicio/index.html">
         <span class="brand-mark" aria-hidden="true">
@@ -33,8 +34,9 @@
         </span>
         <span class="brand-copy"
           ><span>Nutri</span><strong>Laranjeira</strong></span
-        > </a
-      ><button
+        >
+      </a>
+      <button
         class="menu-btn"
         id="menuBtn"
         type="button"
@@ -43,88 +45,144 @@
       >
         <span class="menu-icon" aria-hidden="true"></span>
       </button>
-      <nav id="nav">
-        <a class="active" href="../inicio/index.html">Início</a
-        ><a href="../sobre/index.html">Sobre</a
-        ><a href="../servicos/index.html">Serviços</a
-        ><a href="../agenda/index.html">Agenda</a
-        ><a href="../agendamento/index.html"
+      <nav id="nav" aria-label="Navegação principal">
+        <a class="active" aria-current="page" href="../inicio/index.html"
+          >Início</a
+        >
+        <a href="../sobre/index.html">Sobre</a>
+        <a href="../servicos/index.html">Serviços</a>
+        <a href="../agenda/index.html">Agenda</a>
+        <a href="../agendamento/index.html"
           >Agendamento <span class="badge" id="badge">0</span></a
         >
       </nav>
     </header>
-    <main>
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <span class="eyebrow">Nutrição com acolhimento</span>
-            <h1>Comer bem cabe na sua rotina.</h1>
+    <main id="conteudo">
+      <section class="hero home-hero">
+        <div class="wrap home-hero-grid">
+          <div class="home-intro">
+            <span class="eyebrow">Nutrição que acompanha sua rotina</span>
+            <h1>Agende sua consulta de nutrição.</h1>
             <p>
-              Cuide da sua alimentação com orientações feitas para a sua
-              realidade, seus objetivos e os alimentos de que você gosta.
+              Escolha o tipo de atendimento que faz sentido para você e encontre
+              um horário para conversar com a Dra. Helena.
             </p>
-            <div class="actions">
-              <a class="btn" href="../servicos/index.html"
-                >Conhecer atendimentos</a
-              ><a class="btn ghost" href="../sobre/index.html"
-                >Conhecer a nutricionista</a
-              >
+            <div class="home-trust">
+              <span>✓ Atendimento presencial e online</span>
+              <span>✓ Plano feito para seus objetivos</span>
             </div>
           </div>
-          <aside class="hero-card">
-            <img
-              class="hero-portrait"
-              src="../../img/helena.svg"
-              alt="Ilustração da nutricionista Helena"
-            /><strong>Dra. Helena Vasconcelos</strong
-            ><span>Nutricionista · CRN-2 12345 (fictício)</span>
-            <p>
-              Atendimento presencial e online, com acompanhamento próximo e sem
-              dietas da moda.
+          <form class="search-panel" id="homeSearch">
+            <h2>Encontre seu atendimento</h2>
+            <p>Filtre as opções e siga para a agenda.</p>
+            <div class="search-modes" role="group" aria-label="Modalidade">
+              <button
+                class="mode-option active"
+                type="button"
+                data-mode="Todos"
+                aria-pressed="true"
+              >
+                Todas
+              </button>
+              <button
+                class="mode-option"
+                type="button"
+                data-mode="Presencial"
+                aria-pressed="false"
+              >
+                No consultório
+              </button>
+              <button
+                class="mode-option"
+                type="button"
+                data-mode="Online"
+                aria-pressed="false"
+              >
+                Online
+              </button>
+            </div>
+            <label for="homeSearchQuery">O que você procura?</label>
+            <input
+              id="homeSearchQuery"
+              type="search"
+              placeholder="Ex.: consulta, esportiva, acompanhamento"
+              autocomplete="off"
+            />
+            <button class="btn search-submit" type="submit">
+              Buscar atendimentos
+            </button>
+            <p class="search-note">
+              Agenda e pagamentos são demonstrativos neste projeto.
             </p>
-            <a href="../agenda/index.html">Ver horários disponíveis →</a>
-          </aside>
+          </form>
         </div>
       </section>
-      <section class="wrap">
+      <section class="wrap popular-section">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">Como funciona</span>
-            <h2>Seu caminho até o atendimento</h2>
+            <span class="eyebrow">Comece por aqui</span>
+            <h2>Atendimentos procurados</h2>
           </div>
-          <p>Organizamos cada etapa para você avançar com tranquilidade.</p>
+          <a href="../servicos/index.html">Ver todos os serviços →</a>
+        </div>
+        <div class="popular-links">
+          <a href="../servicos/index.html?q=consulta"
+            ><span>01</span>Consultas</a
+          >
+          <a href="../servicos/index.html?q=acompanhamento"
+            ><span>02</span>Acompanhamento</a
+          >
+          <a href="../servicos/index.html?q=esportiva"
+            ><span>03</span>Nutrição esportiva</a
+          >
+          <a href="../servicos/index.html?q=bioimpedância"
+            ><span>04</span>Avaliações</a
+          >
+        </div>
+      </section>
+      <section class="wrap how-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Simples de organizar</span>
+            <h2>Do atendimento à confirmação</h2>
+          </div>
+          <p>
+            Veja as opções, escolha um horário e confira os detalhes antes de
+            concluir.
+          </p>
         </div>
         <div class="steps">
           <article class="step-card">
             <span>01</span>
-            <h3>Escolha o serviço</h3>
-            <p>Compare consultas, planos e modalidades.</p>
-            <a href="../servicos/index.html">Ver serviços →</a>
+            <h3>Encontre um serviço</h3>
+            <p>Compare consulta avulsa, planos e especialidades.</p>
           </article>
           <article class="step-card">
             <span>02</span>
-            <h3>Reserve seu horário</h3>
-            <p>Escolha uma data e veja os horários disponíveis.</p>
-            <a href="../agenda/index.html">Abrir agenda →</a>
+            <h3>Escolha o horário</h3>
+            <p>Veja as datas e os horários livres na agenda demonstrativa.</p>
           </article>
           <article class="step-card">
             <span>03</span>
-            <h3>Finalize com segurança</h3>
-            <p>Confira o resumo e conclua a simulação.</p>
-            <a href="../agendamento/index.html">Ver meu agendamento →</a>
+            <h3>Confira e confirme</h3>
+            <p>Revise o resumo, os dados e a forma de pagamento.</p>
           </article>
         </div>
       </section>
-      <section class="wrap home-note">
+      <section class="wrap professional-promo">
+        <img
+          src="../../img/helena.svg"
+          alt="Ilustração da nutricionista Dra. Helena Vasconcelos"
+          width="112"
+          height="134"
+          loading="lazy"
+        />
         <div>
-          <span class="eyebrow">Um cuidado possível</span>
-          <h2>Planos que respeitam sua vida real.</h2>
-          <p>
-            Conheça a abordagem da Dra. Helena e veja como funciona o
-            atendimento.
-          </p>
+          <span class="eyebrow">Conheça a profissional</span>
+          <h2>Dra. Helena Vasconcelos</h2>
+          <p>Nutricionista · CRN-2 12345 (fictício)</p>
         </div>
-        <a class="btn" href="../sobre/index.html">Saiba mais sobre ela</a>
+        <a class="btn ghost" href="../sobre/index.html">Conhecer a abordagem</a>
       </section>
     </main>
     <footer>

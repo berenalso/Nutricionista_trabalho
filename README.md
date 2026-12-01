@@ -26,6 +26,8 @@ Cada pasta de tela contém seu próprio CSS e JavaScript, sem depender de arquiv
 
 Início → Sobre → Serviços → Agenda → Resumo do agendamento → Dados do paciente → Pagamento → Confirmação. A pasta `extras` contém perguntas frequentes e uma calculadora educativa. A tela inicial é `pages/inicio/index.html`; o `index.html` na raiz encaminha para ela.
 
+Na página inicial, filtre os atendimentos por modalidade e busque por consulta, acompanhamento ou especialidade. Os atalhos levam à lista com os resultados correspondentes.
+
 Abra `index.html` em um navegador atualizado. O cupom demonstrativo é `PRIMEIRA10`.
 
 ## Importante

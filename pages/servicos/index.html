@@ -54,12 +54,27 @@
           <span class="eyebrow">Atendimentos</span>
           <h1>Serviços e planos</h1>
           <p>
-            Escolha a opção que combina com o seu momento. Os valores são
-            ilustrativos para este projeto.
+            Compare opções presenciais e online. Os valores são ilustrativos
+            para este projeto.
           </p>
         </div>
       </section>
       <section class="wrap">
+        <form class="service-search" id="serviceSearchForm" role="search">
+          <label for="serviceQuery"
+            >Buscar por atendimento ou especialidade</label
+          >
+          <div class="service-search-row">
+            <input
+              id="serviceQuery"
+              type="search"
+              placeholder="Ex.: consulta, acompanhamento"
+              autocomplete="off"
+            />
+            <button class="btn" type="submit">Buscar</button>
+          </div>
+          <p id="resultCount" class="muted" aria-live="polite"></p>
+        </form>
         <div class="chips" role="group" aria-label="Filtrar por modalidade">
           <button class="chip on" data-f="Todos" aria-pressed="true">
             Todos</button

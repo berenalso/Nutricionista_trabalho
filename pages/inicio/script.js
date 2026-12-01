@@ -208,14 +208,48 @@ if (nav)
   });
 updateBadge();
 
+/* Home search: send the selected filters to the service list. */
+if (document.body.dataset.page === "home") {
+  let modality = "Todos";
+  document.querySelectorAll(".mode-option").forEach((button) => {
+    button.addEventListener("click", () => {
+      modality = button.dataset.mode;
+      document.querySelectorAll(".mode-option").forEach((option) => {
+        option.classList.toggle("active", option === button);
+        option.setAttribute("aria-pressed", String(option === button));
+      });
+    });
+  });
+  $("#homeSearch").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    const query = $("#homeSearchQuery").value.trim();
+    if (query) params.set("q", query);
+    if (modality !== "Todos") params.set("mod", modality);
+    const suffix = params.toString();
+    location.href = `../servicos/index.html${suffix ? `?${suffix}` : ""}`;
+  });
+}
+
 /* Services page */
 if (document.body.dataset.page === "services") {
   let filter = "Todos";
+  let query = "";
   const cards = $("#cards");
+  const normalize = (value) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
   const drawCards = () => {
-    cards.innerHTML = SERVICOS.filter(
-      (service) => filter === "Todos" || service.mod === filter,
-    )
+    const matches = SERVICOS.filter((service) => {
+      const matchesMode = filter === "Todos" || service.mod === filter;
+      const searchable = normalize(
+        `${service.titulo} ${service.cat} ${service.desc} ${service.mod}`,
+      );
+      return matchesMode && (!query || searchable.includes(normalize(query)));
+    });
+    cards.innerHTML = matches
       .map(
         (service) => `
       <article class="card"><span class="ico" aria-hidden="true">${service.ico}</span>
@@ -224,7 +258,31 @@ if (document.body.dataset.page === "services") {
         <div class="row-btn"><button class="btn ghost" data-details="${service.id}">Detalhes</button><button class="btn" data-add="${service.id}">Adicionar</button></div></article>`,
       )
       .join("");
+    $("#resultCount").textContent =
+      `${matches.length} ${matches.length === 1 ? "atendimento encontrado" : "atendimentos encontrados"}.`;
+    if (!matches.length) {
+      cards.innerHTML = `<p class="empty-results">Nenhum atendimento corresponde à busca. Tente outro termo ou remova os filtros.</p>`;
+    }
   };
+  const params = new URLSearchParams(location.search);
+  const requestedMode = params.get("mod");
+  if (["Online", "Presencial"].includes(requestedMode)) filter = requestedMode;
+  query = params.get("q")?.trim() || "";
+  $("#serviceQuery").value = query;
+  document.querySelectorAll(".chip").forEach((button) => {
+    const active = button.dataset.f === filter;
+    button.classList.toggle("on", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  $("#serviceSearchForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    query = $("#serviceQuery").value.trim();
+    drawCards();
+  });
+  $("#serviceQuery").addEventListener("input", (event) => {
+    query = event.target.value.trim();
+    drawCards();
+  });
   document.querySelectorAll(".chip").forEach((button) =>
     button.addEventListener("click", () => {
       filter = button.dataset.f;
