@@ -1,5 +1,86 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Resumo do agendamento | Nutri Laranjeira</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><header class="topbar"><a class="brand" href="../inicio/index.html">🍊 Nutri Laranjeira</a><button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav"><a href="../inicio/index.html">Início</a><a href="../sobre/index.html">Sobre</a><a href="../servicos/index.html">Serviços</a><a href="../agenda/index.html">Agenda</a><a class="active" href="../agendamento/index.html">Meu agendamento <span class="badge" id="badge">0</span></a></nav></header>
-<main><section class="page-hero"><div class="wrap"><span class="eyebrow">Confira sua escolha</span><h1>Resumo do agendamento</h1><p>Altere as quantidades, aplique um cupom e confira data, horário e valor.</p></div></section><section class="wrap"><div class="panel summary-panel"><h2>Serviços escolhidos</h2><div id="cartList"></div><div class="coupon"><input id="cupom" placeholder="Cupom de desconto" aria-label="Cupom de desconto"><button class="btn ghost" id="applyCoupon" type="button">Aplicar</button></div><p id="cupomMsg" class="muted" aria-live="polite"></p><dl class="totals"><dt>Subtotal</dt><dd id="sub">R$ 0,00</dd><dt>Desconto</dt><dd id="desc">R$ 0,00</dd><dt class="big">Total</dt><dd class="big" id="total">R$ 0,00</dd></dl><p id="resumoSlot" class="muted"></p></div><div class="next-step"><a class="btn ghost" href="../agenda/index.html">Voltar à agenda</a><a class="btn" href="../dados/index.html">Informar dados do paciente</a></div></section></main><footer><p><a href="../extras/index.html">Extras e dúvidas</a> · Nutri Laranjeira · Projeto acadêmico. Valores simulados.</p></footer><script src="script.js"></script></body></html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resumo do agendamento | Nutri Laranjeira</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../inicio/index.html">🍊 Nutri Laranjeira</a
+      ><button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav id="nav">
+        <a href="../inicio/index.html">Início</a
+        ><a href="../sobre/index.html">Sobre</a
+        ><a href="../servicos/index.html">Serviços</a
+        ><a href="../agenda/index.html">Agenda</a
+        ><a class="active" href="../agendamento/index.html"
+          >Meu agendamento <span class="badge" id="badge">0</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="wrap">
+          <span class="eyebrow">Confira sua escolha</span>
+          <h1>Resumo do agendamento</h1>
+          <p>
+            Altere as quantidades, aplique um cupom e confira data, horário e
+            valor.
+          </p>
+        </div>
+      </section>
+      <section class="wrap">
+        <div class="panel summary-panel">
+          <h2>Serviços escolhidos</h2>
+          <div id="cartList"></div>
+          <div class="coupon">
+            <input
+              id="cupom"
+              placeholder="Cupom de desconto"
+              aria-label="Cupom de desconto"
+            /><button class="btn ghost" id="applyCoupon" type="button">
+              Aplicar
+            </button>
+          </div>
+          <p id="cupomMsg" class="muted" aria-live="polite"></p>
+          <dl class="totals">
+            <dt>Subtotal</dt>
+            <dd id="sub">R$ 0,00</dd>
+            <dt>Desconto</dt>
+            <dd id="desc">R$ 0,00</dd>
+            <dt class="big">Total</dt>
+            <dd class="big" id="total">R$ 0,00</dd>
+          </dl>
+          <p id="resumoSlot" class="muted"></p>
+        </div>
+        <div class="next-step">
+          <a class="btn ghost" href="../agenda/index.html">Voltar à agenda</a
+          ><a class="btn" href="../dados/index.html"
+            >Informar dados do paciente</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        <a href="../extras/index.html">Extras e dúvidas</a> · Nutri Laranjeira ·
+        Projeto acadêmico. Valores simulados.
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
 

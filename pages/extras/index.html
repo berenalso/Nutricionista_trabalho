@@ -1,3 +1,116 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Extras e dúvidas | Nutri Laranjeira</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header class="topbar"><a class="brand" href="../inicio/index.html">🍊 Nutri Laranjeira</a><button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav"><a href="../inicio/index.html">Início</a><a href="../sobre/index.html">Sobre</a><a href="../servicos/index.html">Serviços</a><a href="../agenda/index.html">Agenda</a><a href="../agendamento/index.html">Meu agendamento <span class="badge" id="badge">0</span></a></nav></header><main><section class="page-hero"><div class="wrap"><span class="eyebrow">Informações úteis</span><h1>Extras e dúvidas</h1><p>Veja respostas rápidas e uma calculadora demonstrativa.</p></div></section><section class="wrap"><h2>Perguntas frequentes</h2><details><summary>Preciso de exames para a primeira consulta?</summary><p>Se tiver exames recentes, leve ou envie. Caso contrário, converse com seu médico sobre exames necessários.</p></details><details><summary>Como funciona a consulta online?</summary><p>Por videochamada. O link é enviado ao contato informado durante o agendamento simulado.</p></details><details><summary>Posso remarcar?</summary><p>Em um atendimento real, consulte a política do consultório. Esta demonstração não realiza reservas de verdade.</p></details><details><summary>Quais são as formas de pagamento?</summary><p>Débito, crédito parcelado e PIX simulados.</p></details><h2 class="extras-heading">Calculadora demonstrativa</h2><p class="muted">Estimativa educativa; não substitui avaliação de um profissional de saúde.</p><form class="panel calc" id="calcForm"><label>Peso (kg)<input type="number" id="peso" min="20" max="300" step="0.1" required></label><label>Altura (cm)<input type="number" id="altura" min="100" max="230" required></label><label>Idade<input type="number" id="idade" min="18" max="110" required></label><label>Sexo<select id="sexo"><option value="f">Feminino</option><option value="m">Masculino</option></select></label><button class="btn" type="submit">Calcular</button><p id="calcOut" class="calc-out" aria-live="polite"></p></form></section></main><footer><p><a href="../extras/index.html">Extras e dúvidas</a> · Nutri Laranjeira · Projeto acadêmico. Estimativas não são orientação clínica.</p></footer><script src="script.js"></script></body></html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extras e dúvidas | Nutri Laranjeira</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../inicio/index.html">🍊 Nutri Laranjeira</a
+      ><button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav id="nav">
+        <a href="../inicio/index.html">Início</a
+        ><a href="../sobre/index.html">Sobre</a
+        ><a href="../servicos/index.html">Serviços</a
+        ><a href="../agenda/index.html">Agenda</a
+        ><a href="../agendamento/index.html"
+          >Meu agendamento <span class="badge" id="badge">0</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="wrap">
+          <span class="eyebrow">Informações úteis</span>
+          <h1>Extras e dúvidas</h1>
+          <p>Veja respostas rápidas e uma calculadora demonstrativa.</p>
+        </div>
+      </section>
+      <section class="wrap">
+        <h2>Perguntas frequentes</h2>
+        <details>
+          <summary>Preciso de exames para a primeira consulta?</summary>
+          <p>
+            Se tiver exames recentes, leve ou envie. Caso contrário, converse
+            com seu médico sobre exames necessários.
+          </p>
+        </details>
+        <details>
+          <summary>Como funciona a consulta online?</summary>
+          <p>
+            Por videochamada. O link é enviado ao contato informado durante o
+            agendamento simulado.
+          </p>
+        </details>
+        <details>
+          <summary>Posso remarcar?</summary>
+          <p>
+            Em um atendimento real, consulte a política do consultório. Esta
+            demonstração não realiza reservas de verdade.
+          </p>
+        </details>
+        <details>
+          <summary>Quais são as formas de pagamento?</summary>
+          <p>Débito, crédito parcelado e PIX simulados.</p>
+        </details>
+        <h2 class="extras-heading">Calculadora demonstrativa</h2>
+        <p class="muted">
+          Estimativa educativa; não substitui avaliação de um profissional de
+          saúde.
+        </p>
+        <form class="panel calc" id="calcForm">
+          <label
+            >Peso (kg)<input
+              type="number"
+              id="peso"
+              min="20"
+              max="300"
+              step="0.1"
+              required /></label
+          ><label
+            >Altura (cm)<input
+              type="number"
+              id="altura"
+              min="100"
+              max="230"
+              required /></label
+          ><label
+            >Idade<input
+              type="number"
+              id="idade"
+              min="18"
+              max="110"
+              required /></label
+          ><label
+            >Sexo<select id="sexo">
+              <option value="f">Feminino</option>
+              <option value="m">Masculino</option>
+            </select></label
+          ><button class="btn" type="submit">Calcular</button>
+          <p id="calcOut" class="calc-out" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>
+        <a href="../extras/index.html">Extras e dúvidas</a> · Nutri Laranjeira ·
+        Projeto acadêmico. Estimativas não são orientação clínica.
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
 
