@@ -17,14 +17,31 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="../inicio/index.html">🍊 Nutri Laranjeira</a
+      <a class="brand" href="../inicio/index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <circle cx="20" cy="22" r="14" fill="#F4A261" />
+            <path d="M18 10C15 5 10 5 7 6c1 5 5 8 11 7" fill="#6B8F5E" />
+            <path
+              d="M14 20c4 1 8 4 11 8"
+              fill="none"
+              stroke="#C4622D"
+              stroke-linecap="round"
+              stroke-width="1.5"
+            />
+          </svg>
+        </span>
+        <span class="brand-copy"
+          ><span>Nutri</span><strong>Laranjeira</strong></span
+        > </a
       ><button
         class="menu-btn"
         id="menuBtn"
+        type="button"
         aria-label="Abrir menu"
         aria-expanded="false"
       >
-        ☰
+        <span class="menu-icon" aria-hidden="true"></span>
       </button>
       <nav id="nav">
         <a class="active" href="../inicio/index.html">Início</a
@@ -32,7 +49,7 @@
         ><a href="../servicos/index.html">Serviços</a
         ><a href="../agenda/index.html">Agenda</a
         ><a href="../agendamento/index.html"
-          >Meu agendamento <span class="badge" id="badge">0</span></a
+          >Agendamento <span class="badge" id="badge">0</span></a
         >
       </nav>
     </header>

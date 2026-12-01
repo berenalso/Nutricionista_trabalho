@@ -197,6 +197,10 @@ if (menuButton && nav)
   menuButton.addEventListener("click", () => {
     const opened = nav.classList.toggle("open");
     menuButton.setAttribute("aria-expanded", String(opened));
+    menuButton.setAttribute(
+      "aria-label",
+      opened ? "Fechar menu" : "Abrir menu",
+    );
   });
 if (nav)
   nav.addEventListener("click", (event) => {
