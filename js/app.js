@@ -144,7 +144,7 @@ if (document.body.dataset.page === "summary") {
       const service = SERVICOS.find((item) => item.id === Number(id));
       if (!service) return "";
       return `<div class="item"><div><b>${service.titulo}</b><br><small>${service.mod} · ${brl(service.preco)} por sessão</small></div><div class="qty"><button data-minus="${id}" aria-label="Diminuir quantidade">−</button><span>${qty}</span><button data-plus="${id}" aria-label="Aumentar quantidade">+</button></div><strong>${brl(service.preco * qty)}</strong><button class="link" data-remove="${id}">Remover</button></div>`;
-    }).join("") || `<p class="muted">Nenhum serviço escolhido. <a href="servicos.html">Escolher serviço</a>.</p>`;
+    }).join("") || `<p class="muted">Nenhum serviço escolhido. <a href="../servicos/index.html">Escolher serviço</a>.</p>`;
     const totals = totalValues();
     $("#sub").textContent = brl(totals.subtotal);
     $("#desc").textContent = `− ${brl(totals.discount)}`;
@@ -206,7 +206,7 @@ if (document.body.dataset.page === "patient") {
     if (!valid) return;
     const patient = Object.fromEntries(fields.map((id) => [id, $("#" + id).value.trim()]));
     try { sessionStorage.setItem(KEY_PACIENTE, JSON.stringify(patient)); } catch { /* segue sem salvar */ }
-    location.href = "pagamento.html";
+    location.href = "../pagamento/index.html";
   });
 }
 
@@ -269,7 +269,7 @@ if (document.body.dataset.page === "payment") {
     const occupied = read(KEY_OCUP, []);
     occupied.push(`${state.data}|${state.hora}`); write(KEY_OCUP, occupied);
     state = { itens: {}, data: null, hora: null, cupom: false }; saveState();
-    location.href = "confirmacao.html";
+    location.href = "../confirmacao/index.html";
   });
 }
 

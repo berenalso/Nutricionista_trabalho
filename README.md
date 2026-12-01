@@ -1,36 +1,34 @@
 # Nutri Laranjeira — Atendimento e Agendamento
 
-Projeto acadêmico responsivo para a nutricionista fictícia **Dra. Helena Vasconcelos (CRN-2 12345, fictício)**. Criado com HTML, CSS e JavaScript.
+Projeto acadêmico responsivo para a nutricionista fictícia **Dra. Helena Vasconcelos (CRN-2 12345, fictício)**. Feito com HTML, CSS e JavaScript.
 
-## Telas
+## Organização
 
-- `index.html`: início e etapas do atendimento
-- `sobre.html`: apresentação, formação e abordagem da profissional
-- `servicos.html`: serviços, filtros por modalidade e detalhes
-- `agenda.html`: escolha de data e horário disponíveis
-- `agendamento.html`: resumo, quantidade de sessões, cupom e total
-- `dados.html`: formulário de dados do paciente
-- `pagamento.html`: débito, crédito parcelado ou PIX demonstrativo
-- `confirmacao.html`: comprovante de agendamento simulado
-- `extras.html`: perguntas frequentes e calculadora educativa
+Cada tela tem sua própria pasta com um arquivo HTML, CSS e JavaScript:
 
-## Como navegar
+```text
+pages/
+  inicio/       index.html, style.css, script.js
+  sobre/        index.html, style.css, script.js
+  servicos/     index.html, style.css, script.js
+  agenda/       index.html, style.css, script.js
+  agendamento/  index.html, style.css, script.js
+  dados/        index.html, style.css, script.js
+  pagamento/    index.html, style.css, script.js
+  confirmacao/  index.html, style.css, script.js
+  extras/       index.html, style.css, script.js
+css/style.css   estilos compartilhados
+js/app.js       interações compartilhadas
+img/helena.svg  ilustração da profissional fictícia
+```
 
-Abra `index.html` em um navegador atualizado e use o menu para acessar as telas. O fluxo sugerido é: serviços → agenda → resumo → dados do paciente → pagamento → confirmação.
+## Telas e fluxo
 
-O cupom demonstrativo é `PRIMEIRA10`. O carrinho e a disponibilidade simulada ficam no armazenamento local do navegador; os dados do paciente permanecem somente durante a sessão aberta.
+Início → Sobre → Serviços → Agenda → Resumo do agendamento → Dados do paciente → Pagamento → Confirmação. A pasta `extras` contém perguntas frequentes e uma calculadora educativa. A tela inicial é `pages/inicio/index.html`; o `index.html` na raiz encaminha para ela.
+
+Abra `index.html` em um navegador atualizado. O cupom demonstrativo é `PRIMEIRA10`.
 
 ## Importante
 
-Este projeto não faz reservas, cobranças ou envio de dados para serviços externos. PIX, cartões e horários são apenas demonstrações. Use informações fictícias ao apresentar o trabalho. A profissional e o número de registro também são fictícios. A calculadora é educativa e não substitui uma avaliação profissional.
-
-## Arquivos
-
-```text
-index.html, sobre.html, servicos.html, agenda.html
-agendamento.html, dados.html, pagamento.html, confirmacao.html, extras.html
-css/style.css
-js/app.js
-img/helena.svg
-```
+O projeto não faz reservas, cobranças ou envio de dados para serviços externos. Horários, PIX e cartões são simulações. Use informações fictícias ao apresentar o trabalho. Os dados do paciente permanecem apenas na sessão do navegador. A calculadora é educativa e não substitui uma avaliação profissional.
 

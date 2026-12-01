@@ -1,0 +1,5 @@
+@import url("../../css/style.css");
+
+/* Regras exclusivas da tela: dados */
+body.page-dados .page-hero { border-bottom: 1px solid var(--linha); }
+
