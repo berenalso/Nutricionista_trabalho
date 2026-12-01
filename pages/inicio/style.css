@@ -1009,7 +1009,7 @@ nav a.active {
 }
 .mode-option.active {
   background: #fffdf8;
-  color: #3f5a36;
+  color: var(--laranja-forte);
   box-shadow: 0 1px 4px rgba(58, 36, 24, 0.12);
   font-weight: 700;
 }
