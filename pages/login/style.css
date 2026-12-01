@@ -28,7 +28,7 @@ a {
   color: var(--laranja-escuro);
 }
 :focus-visible {
-  outline: 3px solid var(--sage);
+  outline: 3px solid var(--laranja-forte);
   outline-offset: 3px;
 }
 .topbar {
@@ -84,7 +84,7 @@ a {
   max-width: 480px;
 }
 .eyebrow {
-  color: var(--sage);
+  color: var(--laranja-forte);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -122,7 +122,7 @@ h1 {
   font-size: 1.05rem;
 }
 .note-mark {
-  color: var(--sage);
+  color: var(--laranja-forte);
   font-size: 1.5rem;
 }
 .login-card {
