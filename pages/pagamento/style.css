@@ -921,3 +921,26 @@ nav a.active {
   }
 }
 
+
+.pix-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 12px 0;
+}
+.pix-box[hidden] {
+  display: none;
+}
+.pix-box p {
+  margin: 0 0 8px;
+}
+.pix-box .btn {
+  margin-top: 8px;
+}
+@media (max-width: 520px) {
+  .pix-box {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

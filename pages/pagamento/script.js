@@ -479,10 +479,19 @@ if (document.body.dataset.page === "payment") {
     document.querySelector("input[name=pay]:checked")?.value || "pix";
   const refreshMethod = () => {
     $("#parcelaBox").hidden = paymentMethod() !== "credito";
+    $("#pixBox").hidden = paymentMethod() !== "pix";
   };
   document
     .querySelectorAll("input[name=pay]")
     .forEach((radio) => radio.addEventListener("change", refreshMethod));
+  $("#qr").innerHTML = Array.from(
+    { length: 196 },
+    (_, i) => '<i class="' + ((i * 7 + (i % 5) * 3) % 4 === 0 ? "w" : "") + '"></i>',
+  ).join("");
+  $("#copyPix").addEventListener("click", () => {
+    navigator.clipboard?.writeText($("#pixCode").textContent);
+    toast("Código PIX copiado");
+  });
   refreshInstallments();
   refreshMethod();
   $("#paymentForm").addEventListener("submit", (event) => {
