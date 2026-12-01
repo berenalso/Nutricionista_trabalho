@@ -17,10 +17,10 @@ pages/
   pagamento/    index.html, style.css, script.js
   confirmacao/  index.html, style.css, script.js
   extras/       index.html, style.css, script.js
-css/style.css   estilos compartilhados
-js/app.js       interações compartilhadas
 img/helena.svg  ilustração da profissional fictícia
 ```
+
+Cada pasta de tela contém seu próprio CSS e JavaScript, sem depender de arquivos principais nas pastas `css/` ou `js/`.
 
 ## Telas e fluxo
 
