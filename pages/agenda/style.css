@@ -363,6 +363,22 @@ select {
   text-align: center;
   min-width: 64px;
 }
+.dates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.dates .date {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .dates {
+    gap: 4px;
+  }
+  .dates .date {
+    padding: 8px 2px;
+    font-size: 0.72rem;
+  }
+}
 .date.on,
 .time.on {
   background: var(--laranja);
