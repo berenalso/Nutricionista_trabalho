@@ -18,10 +18,13 @@ nav.addEventListener("click", (event) => {
 
 try {
   const state = JSON.parse(localStorage.getItem("nutri-agendamento") || "{}");
-  badge.textContent = Object.values(state.itens || {}).reduce(
+  const count = Object.values(state.itens || {}).reduce(
     (total, quantity) => total + quantity,
     0,
   );
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
 } catch {
   badge.textContent = "0";
+  badge.hidden = true;
 }

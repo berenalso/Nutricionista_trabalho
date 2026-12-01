@@ -160,11 +160,10 @@ function saveState() {
 }
 function updateBadge() {
   const badge = $("#badge");
-  if (badge)
-    badge.textContent = Object.values(state.itens).reduce(
-      (sum, qty) => sum + qty,
-      0,
-    );
+  if (!badge) return;
+  const count = Object.values(state.itens).reduce((sum, qty) => sum + qty, 0);
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
 }
 function toast(message) {
   const element = $("#toast");

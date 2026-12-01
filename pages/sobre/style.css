@@ -917,3 +917,7 @@ nav a.active {
     padding: 12px 14px;
   }
 }
+
+.badge[hidden] {
+  display: none;
+}

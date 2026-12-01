@@ -1008,3 +1008,7 @@ nav a.active {
     align-items: flex-end;
   }
 }
+
+.badge[hidden] {
+  display: none;
+}

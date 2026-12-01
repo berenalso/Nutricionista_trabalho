@@ -160,11 +160,10 @@ function saveState() {
 }
 function updateBadge() {
   const badge = $("#badge");
-  if (badge)
-    badge.textContent = Object.values(state.itens).reduce(
-      (sum, qty) => sum + qty,
-      0,
-    );
+  if (!badge) return;
+  const count = Object.values(state.itens).reduce((sum, qty) => sum + qty, 0);
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
 }
 function toast(message) {
   const element = $("#toast");
@@ -486,7 +485,8 @@ if (document.body.dataset.page === "payment") {
     .forEach((radio) => radio.addEventListener("change", refreshMethod));
   $("#qr").innerHTML = Array.from(
     { length: 196 },
-    (_, i) => '<i class="' + ((i * 7 + (i % 5) * 3) % 4 === 0 ? "w" : "") + '"></i>',
+    (_, i) =>
+      '<i class="' + ((i * 7 + (i % 5) * 3) % 4 === 0 ? "w" : "") + '"></i>',
   ).join("");
   $("#copyPix").addEventListener("click", () => {
     navigator.clipboard?.writeText($("#pixCode").textContent);

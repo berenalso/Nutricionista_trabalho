@@ -921,7 +921,6 @@ nav a.active {
   }
 }
 
-
 .pix-box {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -943,4 +942,8 @@ nav a.active {
     grid-template-columns: 1fr;
     justify-items: start;
   }
+}
+
+.badge[hidden] {
+  display: none;
 }

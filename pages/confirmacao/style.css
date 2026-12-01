@@ -921,3 +921,6 @@ nav a.active {
   }
 }
 
+.badge[hidden] {
+  display: none;
+}
