@@ -552,6 +552,7 @@ if (document.body.dataset.page === "confirmation") {
       ["Data e horário", brDate(receipt.data) + " às " + receipt.hora],
       ["Atendimento", receipt.servicos.join(", ")],
       ["Nome", receipt.paciente.nome],
+      ["CPF", receipt.paciente.cpf || "—"],
       ["Contato", receipt.paciente.contato],
       ["Objetivo", receipt.paciente.objetivo],
       ["Forma de pagamento", receipt.pagamento],

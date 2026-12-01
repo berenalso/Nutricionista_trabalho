@@ -380,7 +380,7 @@ if (document.body.dataset.page === "summary") {
 /* Patient details page */
 if (document.body.dataset.page === "patient") {
   const patientForm = $("#patientForm"),
-    fields = ["nome", "contato", "objetivo"];
+    fields = ["nome", "cpf", "contato", "objetivo"];
   const storedPatient = (() => {
     try {
       return JSON.parse(sessionStorage.getItem(KEY_PACIENTE) || "{}");
@@ -391,6 +391,23 @@ if (document.body.dataset.page === "patient") {
   fields.forEach((id) => {
     if (storedPatient[id]) $("#" + id).value = storedPatient[id];
   });
+  $("#cpf").addEventListener("input", (event) => {
+    const digits = event.target.value.replace(/\D/g, "").slice(0, 11);
+    event.target.value = digits
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  });
+  const cpfValido = (value) => {
+    const cpf = value.replace(/\D/g, "");
+    if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+    for (let size = 9; size < 11; size++) {
+      let sum = 0;
+      for (let i = 0; i < size; i++) sum += Number(cpf[i]) * (size + 1 - i);
+      if (((sum * 10) % 11) % 10 !== Number(cpf[size])) return false;
+    }
+    return true;
+  };
   patientForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = $("#nome").value.trim();
@@ -406,6 +423,7 @@ if (document.body.dataset.page === "patient") {
         name.trim().split(" ").filter(Boolean).length < 2
           ? "Informe seu nome completo."
           : "",
+      cpf: cpfValido($("#cpf").value) ? "" : "Informe um CPF válido.",
       contato:
         emailLooksValid || phoneDigits >= 10
           ? ""

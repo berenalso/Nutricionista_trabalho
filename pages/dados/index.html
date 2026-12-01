@@ -67,6 +67,39 @@
               aria-describedby="e-nome" /><small class="err" id="e-nome"></small
           ></label>
 
+          <label
+            >CPF<input
+              id="cpf"
+              inputmode="numeric"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              required
+              aria-describedby="e-cpf" /><small class="err" id="e-cpf"></small
+          ></label>
+          <label
+            >WhatsApp ou e-mail<input
+              id="contato"
+              autocomplete="email"
+              placeholder="(51) 90000-0000 ou nome@email.com"
+              required
+              aria-describedby="e-contato" /><small
+              class="err"
+              id="e-contato"
+            ></small
+          ></label>
+          <label
+            >Objetivo principal<select
+              id="objetivo"
+              required
+              aria-describedby="e-objetivo"
+            >
+              <option value="">Selecione…</option>
+              <option>Emagrecimento</option>
+              <option>Ganho de massa</option>
+              <option>Reeducação alimentar</option>
+              <option>Performance esportiva</option></select
+            ><small class="err" id="e-objetivo"></small
+          ></label>
           <small class="err" id="e-geral" aria-live="polite"></small>
           <div class="next-step">
             <a class="btn ghost" href="../agendamento/index.html"
