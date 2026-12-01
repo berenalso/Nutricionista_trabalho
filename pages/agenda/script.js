@@ -286,7 +286,29 @@ function slotIsBusy(date, time) {
 }
 if (document.body.dataset.page === "agenda") {
   const datesElement = $("#dates"),
-    timesElement = $("#times");
+    timesElement = $("#times"),
+    timesWindow = $("#timesWindow"),
+    timesPrev = $("#timesPrev"),
+    timesNext = $("#timesNext");
+  const updateCarouselControls = () => {
+    const maxScroll = timesWindow.scrollWidth - timesWindow.clientWidth;
+    timesPrev.disabled = timesWindow.scrollLeft <= 2;
+    timesNext.disabled = timesWindow.scrollLeft >= maxScroll - 2;
+  };
+  const moveCarousel = (direction) => {
+    const firstSlot = timesElement.querySelector(".time");
+    if (!firstSlot) return;
+    timesWindow.scrollBy({
+      left: direction * (firstSlot.getBoundingClientRect().width + 10) * 3,
+      behavior: "smooth",
+    });
+  };
+  timesPrev.addEventListener("click", () => moveCarousel(-1));
+  timesNext.addEventListener("click", () => moveCarousel(1));
+  timesWindow.addEventListener("scroll", updateCarouselControls, {
+    passive: true,
+  });
+  window.addEventListener("resize", updateCarouselControls);
   const drawCalendar = () => {
     datesElement.innerHTML = upcomingDates()
       .map((date) => {
@@ -303,6 +325,10 @@ if (document.body.dataset.page === "agenda") {
           return `<button class="time ${state.hora === time ? "on" : ""}" data-time="${time}" aria-pressed="${state.hora === time}" ${busy ? `disabled aria-label="${time} ocupado"` : ""}>${time}</button>`;
         }).join("")
       : "";
+    updateCarouselControls();
+    $("#timeHint").textContent = state.data
+      ? "Deslize ou use as setas para ver os horários."
+      : "Escolha uma data para ver os horários.";
     $("#slotInfo").textContent =
       state.data && state.hora
         ? `Selecionado: ${brDate(state.data)} às ${state.hora}.`
@@ -316,6 +342,7 @@ if (document.body.dataset.page === "agenda") {
     state.data = button.dataset.date;
     state.hora = null;
     saveState();
+    timesWindow.scrollLeft = 0;
     drawCalendar();
   });
   timesElement.addEventListener("click", (event) => {
@@ -642,4 +669,3 @@ if (document.body.dataset.page === "extras") {
       `IMC estimado: ${bmi.toFixed(1)} (${category}). TMB estimada: ${Math.round(tmb)} kcal/dia. São cálculos aproximados para fins educativos.`;
   });
 }
-

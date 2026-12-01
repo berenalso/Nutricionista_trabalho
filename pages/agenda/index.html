@@ -46,6 +46,7 @@
         ><a href="../agendamento/index.html"
           >Agendamento <span class="badge" id="badge">0</span></a
         >
+        <a class="login-link" href="../login/index.html">Entrar</a>
       </nav>
     </header>
     <main>
@@ -63,8 +64,46 @@
         <div class="panel agenda-panel">
           <h2>Datas disponíveis</h2>
           <div class="dates" id="dates"></div>
-          <h3>Horários</h3>
-          <div class="times" id="times"></div>
+          <div class="times-heading">
+            <div>
+              <h3>Horários</h3>
+              <p class="muted" id="timeHint">
+                Escolha uma data para ver os horários.
+              </p>
+            </div>
+            <div class="carousel-controls" aria-label="Controles dos horários">
+              <button
+                class="carousel-arrow"
+                id="timesPrev"
+                type="button"
+                aria-label="Ver horários anteriores"
+                disabled
+              >
+                ←
+              </button>
+              <button
+                class="carousel-arrow"
+                id="timesNext"
+                type="button"
+                aria-label="Ver próximos horários"
+                disabled
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div
+            class="times-window"
+            id="timesWindow"
+            aria-label="Horários disponíveis"
+          >
+            <div
+              class="times"
+              id="times"
+              role="group"
+              aria-label="Escolha um horário"
+            ></div>
+          </div>
           <p id="slotInfo" class="muted" aria-live="polite">
             Escolha uma data para ver os horários.
           </p>
@@ -87,4 +126,3 @@
     <script src="script.js"></script>
   </body>
 </html>
-
