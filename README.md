@@ -6,11 +6,11 @@ Site de apresentação e agendamento de atendimentos nutricionais, desenvolvido 
 
 Cada tela fica em sua própria pasta dentro de `pages/`, com arquivos próprios de HTML, CSS e JavaScript:
 
-- Início, sobre, serviços e agenda
+- Início, sobre, equipe, serviços e agenda
 - Resumo, dados de contato, pagamento e confirmação
 - Dúvidas frequentes e acesso à conta
 
-A página inicial é `pages/inicio/index.html`; o arquivo `index.html` na raiz encaminha para ela.
+A página inicial é `pages/inicio/index.html`; o arquivo `index.html` na raiz encaminha para ela. Os quatro perfis exibidos em `pages/equipe/` são conceituais e devem ser substituídos por informações reais antes de apresentar o site como uma equipe existente.
 
 ## Fluxo de atendimento
 

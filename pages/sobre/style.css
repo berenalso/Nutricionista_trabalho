@@ -666,15 +666,12 @@ footer {
 }
 .about-page {
   display: grid;
-  grid-template-columns: minmax(190px, 300px) 1fr;
+  grid-template-columns: 1fr;
   gap: 42px;
   align-items: center;
 }
-.about-page > img {
-  width: 100%;
-  max-width: 280px;
-  border-radius: 22px;
-  background: #fbd9bc;
+.about-page > div {
+  max-width: 760px;
 }
 .about-page h2 {
   margin-top: 18px;
@@ -920,4 +917,3 @@ nav a.active {
     padding: 12px 14px;
   }
 }
-
