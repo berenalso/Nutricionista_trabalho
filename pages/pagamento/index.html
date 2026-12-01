@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pagamento simulado | Nutri Laranjeira</title>
+    <title>Pagamento | Nutri Laranjeira</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap"
       rel="stylesheet"
@@ -54,9 +54,7 @@
         <div class="wrap">
           <span class="eyebrow">Etapa 2 de 2</span>
           <h1>Forma de pagamento</h1>
-          <p>
-            Esta tela apenas simula o pagamento. Nenhuma cobrança será feita.
-          </p>
+          <p>Selecione sua forma de pagamento preferida para continuar.</p>
         </div>
       </section>
       <section class="wrap payment-layout">
@@ -68,72 +66,37 @@
         </aside>
         <form class="panel" id="paymentForm" novalidate>
           <fieldset>
-            <legend>Escolha como deseja pagar</legend>
+            <legend>Como você prefere pagar?</legend>
             <div class="pay-opts">
               <label
-                ><input type="radio" name="pay" value="debito" checked /> Cartão
-                de débito</label
-              ><label
+                ><input type="radio" name="pay" value="pix" checked />
+                PIX</label
+              >
+              <label
+                ><input type="radio" name="pay" value="debito" /> Cartão de
+                débito</label
+              >
+              <label
                 ><input type="radio" name="pay" value="credito" /> Cartão de
                 crédito</label
-              ><label><input type="radio" name="pay" value="pix" /> PIX</label>
+              >
             </div>
           </fieldset>
-          <div id="cardBox">
-            <label
-              >Número do cartão<input
-                id="cnum"
-                inputmode="numeric"
-                maxlength="19"
-                placeholder="0000 0000 0000 0000"
-                autocomplete="off" /><small class="err" id="e-cnum"></small
-            ></label>
-            <div class="row">
-              <label
-                >Validade<input
-                  id="cval"
-                  placeholder="MM/AA"
-                  maxlength="5"
-                  autocomplete="off" /><small
-                  class="err"
-                  id="e-cval"
-                ></small></label
-              ><label
-                >CVV<input
-                  id="ccvv"
-                  inputmode="numeric"
-                  maxlength="3"
-                  autocomplete="off" /><small class="err" id="e-ccvv"></small
-              ></label>
-            </div>
-            <label id="parcelaBox" hidden
-              >Parcelas<select id="parcelas"></select
-            ></label>
-          </div>
-          <div id="pixBox" hidden>
-            <div
-              class="qr"
-              id="qr"
-              role="img"
-              aria-label="QR Code PIX demonstrativo"
-            ></div>
-            <code id="pixCode">00020126-NUTRILARANJEIRA-SIMULADO</code
-            ><button class="btn ghost" type="button" id="copyPix">
-              Copiar código
-            </button>
-          </div>
+          <label id="parcelaBox" hidden
+            >Parcelas<select id="parcelas"></select
+          ></label>
+
           <small class="err" id="e-geral" aria-live="polite"></small>
           <div class="next-step">
-            <a class="btn ghost" href="../dados/index.html">Voltar aos dados</a
-            ><button class="btn" type="submit">Confirmar agendamento</button>
+            <a class="btn ghost" href="../dados/index.html">Voltar aos dados</a>
+            <button class="btn" type="submit">Concluir agendamento</button>
           </div>
         </form>
       </section>
     </main>
     <footer>
       <p>
-        <a href="../extras/index.html">Extras e dúvidas</a> · Nutri Laranjeira ·
-        Pagamento e agenda demonstrativos, sem cobrança real.
+        <a href="../extras/index.html">Dúvidas frequentes</a> · Nutri Laranjeira
       </p>
     </footer>
     <div class="toast" id="toast" role="status"></div>

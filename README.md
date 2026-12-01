@@ -1,36 +1,21 @@
-# Nutri Laranjeira — Atendimento e Agendamento
+# Nutri Laranjeira
 
-Projeto acadêmico responsivo para a nutricionista fictícia **Dra. Helena Vasconcelos (CRN-2 12345, fictício)**. Feito com HTML, CSS e JavaScript.
+Site de apresentação e agendamento de atendimentos nutricionais, desenvolvido com HTML, CSS e JavaScript.
 
-## Organização
+## Páginas
 
-Cada tela tem sua própria pasta com um arquivo HTML, CSS e JavaScript:
+Cada tela fica em sua própria pasta dentro de `pages/`, com arquivos próprios de HTML, CSS e JavaScript:
 
-```text
-pages/
-  inicio/       index.html, style.css, script.js
-  sobre/        index.html, style.css, script.js
-  servicos/     index.html, style.css, script.js
-  agenda/       index.html, style.css, script.js
-  agendamento/  index.html, style.css, script.js
-  dados/        index.html, style.css, script.js
-  pagamento/    index.html, style.css, script.js
-  confirmacao/  index.html, style.css, script.js
-  extras/       index.html, style.css, script.js
-img/helena.svg  ilustração da profissional fictícia
-```
+- Início, sobre, serviços e agenda
+- Resumo, dados de contato, pagamento e confirmação
+- Dúvidas frequentes e acesso à conta
 
-Cada pasta de tela contém seu próprio CSS e JavaScript, sem depender de arquivos principais nas pastas `css/` ou `js/`.
+A página inicial é `pages/inicio/index.html`; o arquivo `index.html` na raiz encaminha para ela.
 
-## Telas e fluxo
+## Fluxo de atendimento
 
-Início → Sobre → Serviços → Agenda → Resumo do agendamento → Dados do paciente → Pagamento → Confirmação. A pasta `extras` contém perguntas frequentes e uma calculadora educativa. A tela inicial é `pages/inicio/index.html`; o `index.html` na raiz encaminha para ela.
+Início → Serviços → Agenda → Resumo → Dados de contato → Pagamento → Confirmação. O carrinho e o horário selecionado são mantidos durante a navegação.
 
-Na página inicial, filtre os atendimentos por modalidade e busque por consulta, acompanhamento ou especialidade. Os atalhos levam à lista com os resultados correspondentes.
+## Publicação
 
-Abra `index.html` em um navegador atualizado. O cupom demonstrativo é `PRIMEIRA10`.
-
-## Importante
-
-O projeto não faz reservas, cobranças ou envio de dados para serviços externos. Horários, PIX e cartões são simulações. Use informações fictícias ao apresentar o trabalho. Os dados do paciente permanecem apenas na sessão do navegador. A calculadora é educativa e não substitui uma avaliação profissional.
-
+O projeto está preparado para publicação na Vercel. Para usar com clientes, conecte primeiro um serviço seguro de autenticação, disponibilidade de horários, armazenamento dos agendamentos e processamento de pagamentos. Não solicite dados de cartão nesta versão.

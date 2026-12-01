@@ -27,7 +27,7 @@ const SERVICOS = [
     preco: 100,
     desc: "Avaliação e orientação por videochamada.",
     det: [
-      "Videochamada com link demonstrativo",
+      "Consulta por videochamada",
       "Plano alimentar personalizado",
       "Duração: 50 minutos",
     ],
@@ -56,7 +56,7 @@ const SERVICOS = [
     desc: "Três meses de consultas no consultório.",
     det: [
       "3 consultas presenciais",
-      "Bioimpedância demonstrativa",
+      "Avaliação de composição corporal",
       "Acompanhamento entre as consultas",
     ],
   },
@@ -81,7 +81,7 @@ const SERVICOS = [
     cat: "Avaliações",
     mod: "Presencial",
     preco: 80,
-    desc: "Avaliação demonstrativa de composição corporal.",
+    desc: "Avaliação da composição corporal e conversa sobre os resultados.",
     det: [
       "Avaliação em 15 minutos",
       "Resultados explicados na consulta",
@@ -375,7 +375,7 @@ if (document.body.dataset.page === "summary") {
     $("#resumoSlot").textContent =
       state.data && state.hora
         ? `Data e horário: ${brDate(state.data)} às ${state.hora}`
-        : "Data e horário ainda não escolhidos.";
+        : "Escolha uma data e um horário na agenda.";
     $("#cupomMsg").textContent = state.cupom
       ? "Cupom PRIMEIRA10 aplicado: 10% de desconto."
       : "";
@@ -404,10 +404,10 @@ if (document.body.dataset.page === "summary") {
   drawSummary();
 }
 
-/* Patient details page: keep only in this browser tab session. */
+/* Patient details page */
 if (document.body.dataset.page === "patient") {
   const patientForm = $("#patientForm"),
-    fields = ["nome", "cpf", "contato", "objetivo"];
+    fields = ["nome", "contato", "objetivo"];
   const storedPatient = (() => {
     try {
       return JSON.parse(sessionStorage.getItem(KEY_PACIENTE) || "{}");
@@ -418,36 +418,25 @@ if (document.body.dataset.page === "patient") {
   fields.forEach((id) => {
     if (storedPatient[id]) $("#" + id).value = storedPatient[id];
   });
-  $("#cpf").addEventListener("input", (event) => {
-    const digits = event.target.value.replace(/\D/g, "").slice(0, 11);
-    event.target.value = digits
-      .replace(/(\d{3})(\d)/, "$1.$2")
-      .replace(/(\d{3})(\d)/, "$1.$2")
-      .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
-  });
   patientForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const name = $("#nome").value.trim(),
-      cpf = $("#cpf").value.replace(/\D/g, ""),
-      contact = $("#contato").value.trim();
-    const cpfValid = (value) => {
-      if (value.length !== 11 || /^(\d)\1+$/.test(value)) return false;
-      for (let limit = 9; limit < 11; limit++) {
-        let sum = 0;
-        for (let index = 0; index < limit; index++)
-          sum += Number(value[index]) * (limit + 1 - index);
-        if (((sum * 10) % 11) % 10 !== Number(value[limit])) return false;
-      }
-      return true;
-    };
+    const name = $("#nome").value.trim();
+    const contact = $("#contato").value.trim();
+    const at = contact.indexOf("@");
+    const emailLooksValid =
+      at > 0 && contact.lastIndexOf(".") > at + 1 && !contact.includes(" ");
+    const phoneDigits = Array.from(contact).filter(
+      (char) => char >= "0" && char <= "9",
+    ).length;
     const errors = {
-      nome: name.split(/\s+/).length < 2 ? "Informe nome e sobrenome." : "",
-      cpf: cpfValid(cpf) ? "" : "Informe um CPF válido para a simulação.",
+      nome:
+        name.trim().split(" ").filter(Boolean).length < 2
+          ? "Informe seu nome completo."
+          : "",
       contato:
-        /^\S+@\S+\.\S+$/.test(contact) ||
-        contact.replace(/\D/g, "").length >= 10
+        emailLooksValid || phoneDigits >= 10
           ? ""
-          : "Informe e-mail ou WhatsApp com DDD.",
+          : "Informe um e-mail ou WhatsApp com DDD.",
       objetivo: $("#objetivo").value ? "" : "Selecione seu objetivo.",
     };
     let valid = true;
@@ -456,10 +445,10 @@ if (document.body.dataset.page === "patient") {
       if (message) valid = false;
     });
     if (!Object.keys(state.itens).length) {
-      $("#e-geral").textContent = "Adicione um serviço antes de continuar.";
+      $("#e-geral").textContent = "Escolha um atendimento para continuar.";
       valid = false;
     } else if (!state.data || !state.hora) {
-      $("#e-geral").textContent = "Escolha uma data e horário na agenda.";
+      $("#e-geral").textContent = "Escolha uma data e um horário na agenda.";
       valid = false;
     } else $("#e-geral").textContent = "";
     if (!valid) return;
@@ -469,13 +458,12 @@ if (document.body.dataset.page === "patient") {
     try {
       sessionStorage.setItem(KEY_PACIENTE, JSON.stringify(patient));
     } catch {
-      /* segue sem salvar */
+      /* armazenamento opcional */
     }
     location.href = "../pagamento/index.html";
   });
 }
 
-/* Simulated payment page */
 function installmentInfo(count, amount) {
   const total = count <= 3 ? amount : amount * Math.pow(1.0199, count);
   return { total, each: total / count, interest: count > 3 };
@@ -491,115 +479,67 @@ if (document.body.dataset.page === "payment") {
   const totals = totalValues();
   $("#paymentTotal").textContent = brl(totals.total);
   $("#paymentItems").textContent =
-    serviceNames().join(", ") || "Nenhum serviço no resumo.";
+    serviceNames().join(", ") || "Nenhum atendimento escolhido.";
   $("#paymentSlot").textContent =
     state.data && state.hora
-      ? `${brDate(state.data)} às ${state.hora}`
-      : "Data e horário não escolhidos.";
+      ? brDate(state.data) + " às " + state.hora
+      : "Escolha um horário na agenda.";
   const installmentSelect = $("#parcelas");
   const refreshInstallments = () => {
+    if (!installmentSelect) return;
     const selected = installmentSelect.value || "1";
-    installmentSelect.innerHTML = [1, 2, 3, 4, 5, 6]
-      .map((count) => {
-        const info = installmentInfo(count, totalValues().total);
-        return `<option value="${count}" ${String(count) === selected ? "selected" : ""}>${count}x de ${brl(info.each)} ${info.interest ? `(com juros, total ${brl(info.total)})` : "sem juros"}</option>`;
-      })
-      .join("");
+    installmentSelect.replaceChildren();
+    [1, 2, 3, 4, 5, 6].forEach((count) => {
+      const info = installmentInfo(count, totalValues().total);
+      const option = document.createElement("option");
+      option.value = String(count);
+      option.textContent =
+        count +
+        "x de " +
+        brl(info.each) +
+        (info.interest ? " (total " + brl(info.total) + ")" : " sem juros");
+      option.selected = String(count) === selected;
+      installmentSelect.append(option);
+    });
   };
-  const paymentMethod = () => $("input[name=pay]:checked").value;
+  const paymentMethod = () =>
+    document.querySelector("input[name=pay]:checked")?.value || "pix";
   const refreshMethod = () => {
-    const method = paymentMethod();
-    $("#cardBox").hidden = method === "pix";
-    $("#pixBox").hidden = method !== "pix";
-    $("#parcelaBox").hidden = method !== "credito";
+    $("#parcelaBox").hidden = paymentMethod() !== "credito";
   };
   document
     .querySelectorAll("input[name=pay]")
     .forEach((radio) => radio.addEventListener("change", refreshMethod));
   refreshInstallments();
   refreshMethod();
-  $("#cnum").addEventListener("input", (event) => {
-    event.target.value = event.target.value
-      .replace(/\D/g, "")
-      .slice(0, 16)
-      .replace(/(\d{4})(?=\d)/g, "$1 ");
-  });
-  $("#cval").addEventListener("input", (event) => {
-    event.target.value = event.target.value
-      .replace(/\D/g, "")
-      .slice(0, 4)
-      .replace(/(\d{2})(\d)/, "$1/$2");
-  });
-  $("#copyPix").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText($("#pixCode").textContent);
-      toast("Código demonstrativo copiado");
-    } catch {
-      toast("Selecione e copie o código demonstrativo");
-    }
-  });
-  $("#qr").innerHTML = Array.from(
-    { length: 196 },
-    (_, index) =>
-      `<i class="${(index * 7 + (index % 5) * 3) % 4 === 0 ? "w" : ""}"></i>`,
-  ).join("");
   $("#paymentForm").addEventListener("submit", (event) => {
     event.preventDefault();
-    const method = paymentMethod(),
-      cardRequired = method !== "pix";
-    const expiry = $("#cval").value.match(/^(\d{2})\/(\d{2})$/),
-      now = new Date();
-    const expiryValid =
-      expiry &&
-      Number(expiry[1]) >= 1 &&
-      Number(expiry[1]) <= 12 &&
-      (2000 + Number(expiry[2]) > now.getFullYear() ||
-        (2000 + Number(expiry[2]) === now.getFullYear() &&
-          Number(expiry[1]) >= now.getMonth() + 1));
-    const errors = {
-      cnum:
-        !cardRequired || $("#cnum").value.replace(/\D/g, "").length === 16
-          ? ""
-          : "Digite os 16 números do cartão.",
-      cval:
-        !cardRequired || expiryValid
-          ? ""
-          : "Informe uma validade futura no formato MM/AA.",
-      ccvv:
-        !cardRequired || /^\d{3}$/.test($("#ccvv").value)
-          ? ""
-          : "Digite os 3 números do CVV.",
-    };
-    let valid =
-      Boolean(patient) &&
-      Object.keys(state.itens).length > 0 &&
-      Boolean(state.data && state.hora);
-    Object.entries(errors).forEach(([id, message]) => {
-      $("#e-" + id).textContent = message;
-      if (message) valid = false;
-    });
-    if (!patient)
-      $("#e-geral").textContent =
-        "Preencha os dados do paciente antes de continuar.";
-    else if (!Object.keys(state.itens).length)
-      $("#e-geral").textContent = "Adicione um serviço ao resumo.";
-    else if (!state.data || !state.hora)
-      $("#e-geral").textContent = "Escolha data e horário na agenda.";
-    else $("#e-geral").textContent = "";
+    let valid = Boolean(patient);
+    if (!patient) {
+      $("#e-geral").textContent = "Preencha seus dados para continuar.";
+      valid = false;
+    } else if (!Object.keys(state.itens).length) {
+      $("#e-geral").textContent = "Escolha um atendimento para continuar.";
+      valid = false;
+    } else if (!state.data || !state.hora) {
+      $("#e-geral").textContent = "Escolha uma data e um horário na agenda.";
+      valid = false;
+    } else $("#e-geral").textContent = "";
     if (!valid) return;
-    const count = Number(installmentSelect.value || 1),
-      charge =
-        method === "credito"
-          ? installmentInfo(count, totals.total)
-          : { total: totals.total, each: totals.total };
+    const method = paymentMethod();
+    const count = Number(installmentSelect?.value || 1);
+    const charge =
+      method === "credito"
+        ? installmentInfo(count, totals.total)
+        : { total: totals.total, each: totals.total };
     const paymentLabel =
       method === "pix"
-        ? "PIX (simulado)"
+        ? "PIX"
         : method === "debito"
-          ? "Cartão de débito (simulado)"
-          : `Cartão de crédito em ${count}x de ${brl(charge.each)} (simulado)`;
+          ? "Cartão de débito"
+          : "Cartão de crédito em " + count + "x de " + brl(charge.each);
     const receipt = {
-      codigo: `NL-${Math.floor(100000 + Math.random() * 900000)}`,
+      codigo: "NL-" + Math.floor(100000 + Math.random() * 900000),
       servicos: serviceNames(),
       paciente: patient,
       data: state.data,
@@ -613,7 +553,7 @@ if (document.body.dataset.page === "payment") {
       /* aviso permanece na tela */
     }
     const occupied = read(KEY_OCUP, []);
-    occupied.push(`${state.data}|${state.hora}`);
+    occupied.push(state.data + "|" + state.hora);
     write(KEY_OCUP, occupied);
     state = { itens: {}, data: null, hora: null, cupom: false };
     saveState();
@@ -632,10 +572,32 @@ if (document.body.dataset.page === "confirmation") {
   })();
   if (!receipt) {
     $("#receipt").innerHTML =
-      `<h2>Nenhuma confirmação nesta sessão</h2><p>Para ver o comprovante, faça uma simulação de agendamento.</p>`;
+      '<h2>Nenhum agendamento encontrado</h2><p>Escolha um atendimento para ver as datas disponíveis.</p><a class="btn" href="../servicos/index.html">Ver atendimentos</a>';
   } else {
+    const details = [
+      ["Código", receipt.codigo],
+      ["Data e horário", brDate(receipt.data) + " às " + receipt.hora],
+      ["Atendimento", receipt.servicos.join(", ")],
+      ["Nome", receipt.paciente.nome],
+      ["Contato", receipt.paciente.contato],
+      ["Objetivo", receipt.paciente.objetivo],
+      ["Forma de pagamento", receipt.pagamento],
+      ["Total", brl(receipt.total)],
+    ];
+    const rows = details
+      .map(
+        ([label, value]) =>
+          "<dt>" +
+          escapeHTML(label) +
+          "</dt><dd>" +
+          escapeHTML(value) +
+          "</dd>",
+      )
+      .join("");
     $("#receipt").innerHTML =
-      `<h2>✓ Agendamento confirmado</h2><p>Este comprovante é demonstrativo e não representa uma reserva real.</p><dl><dt>Código</dt><dd>${escapeHTML(receipt.codigo)}</dd><dt>Data e horário</dt><dd>${escapeHTML(brDate(receipt.data))} às ${escapeHTML(receipt.hora)}</dd><dt>Serviços</dt><dd>${receipt.servicos.map(escapeHTML).join(", ")}</dd><dt>Paciente</dt><dd>${escapeHTML(receipt.paciente.nome)} · CPF ${escapeHTML(receipt.paciente.cpf)}</dd><dt>Contato</dt><dd>${escapeHTML(receipt.paciente.contato)}</dd><dt>Objetivo</dt><dd>${escapeHTML(receipt.paciente.objetivo)}</dd><dt>Pagamento</dt><dd>${escapeHTML(receipt.pagamento)}</dd><dt>Total</dt><dd><b>${brl(receipt.total)}</b></dd></dl>`;
+      "<h2>Agendamento concluído</h2><p>Confira os detalhes do seu atendimento.</p><dl>" +
+      rows +
+      "</dl>";
     try {
       sessionStorage.removeItem(KEY_PACIENTE);
     } catch {
@@ -666,6 +628,6 @@ if (document.body.dataset.page === "extras") {
       5 * age +
       ($("#sexo").value === "m" ? 5 : -161);
     $("#calcOut").textContent =
-      `IMC estimado: ${bmi.toFixed(1)} (${category}). TMB estimada: ${Math.round(tmb)} kcal/dia. São cálculos aproximados para fins educativos.`;
+      `IMC estimado: ${bmi.toFixed(1)} (${category}). TMB estimada: ${Math.round(tmb)} kcal/dia. São estimativas gerais e não substituem uma avaliação individualizada.`;
   });
 }
