@@ -511,6 +511,11 @@ if (document.body.dataset.page === "payment") {
   $("#ccvv").addEventListener("input", (event) => {
     event.target.value = event.target.value.replace(/\D/g, "").slice(0, 3);
   });
+  ["cnum", "cnome", "cval", "ccvv"].forEach((id) =>
+    $("#" + id).addEventListener("input", () => {
+      $("#e-" + id).textContent = "";
+    }),
+  );
   const cardValid = () => {
     const now = new Date();
     const exp = $("#cval").value.match(/^(\d{2})\/(\d{2})$/);
