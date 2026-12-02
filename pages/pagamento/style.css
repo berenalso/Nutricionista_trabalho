@@ -1028,3 +1028,7 @@ nav a.active {
     height: 46px;
   }
 }
+#pixBox[hidden],
+#cardBox[hidden] {
+  display: none;
+}

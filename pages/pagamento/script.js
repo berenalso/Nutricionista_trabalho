@@ -487,6 +487,7 @@ if (document.body.dataset.page === "payment") {
   const refreshMethod = () => {
     $("#parcelaBox").hidden = paymentMethod() !== "credito";
     $("#pixBox").hidden = paymentMethod() !== "pix";
+    $("#cardBox").hidden = paymentMethod() === "pix";
   };
   document
     .querySelectorAll("input[name=pay]")
@@ -495,6 +496,53 @@ if (document.body.dataset.page === "payment") {
     navigator.clipboard?.writeText($("#pixCode").textContent);
     toast("Código PIX copiado");
   });
+  $("#cnum").addEventListener("input", (event) => {
+    event.target.value = event.target.value
+      .replace(/\D/g, "")
+      .slice(0, 16)
+      .replace(/(\d{4})(?=\d)/g, "$1 ");
+  });
+  $("#cval").addEventListener("input", (event) => {
+    event.target.value = event.target.value
+      .replace(/\D/g, "")
+      .slice(0, 4)
+      .replace(/(\d{2})(\d)/, "$1/$2");
+  });
+  $("#ccvv").addEventListener("input", (event) => {
+    event.target.value = event.target.value.replace(/\D/g, "").slice(0, 3);
+  });
+  const cardValid = () => {
+    const now = new Date();
+    const exp = $("#cval").value.match(/^(\d{2})\/(\d{2})$/);
+    const month = exp ? Number(exp[1]) : 0;
+    const year = exp ? 2000 + Number(exp[2]) : 0;
+    const expired =
+      year < now.getFullYear() ||
+      (year === now.getFullYear() && month < now.getMonth() + 1);
+    const errors = {
+      cnum:
+        $("#cnum").value.replace(/\D/g, "").length === 16
+          ? ""
+          : "Informe os 16 dígitos do cartão.",
+      cnome:
+        $("#cnome").value.trim().length >= 3
+          ? ""
+          : "Informe o nome como está no cartão.",
+      cval:
+        !exp || month < 1 || month > 12
+          ? "Use o formato MM/AA."
+          : expired
+            ? "Cartão vencido."
+            : "",
+      ccvv: /^\d{3}$/.test($("#ccvv").value) ? "" : "Informe os 3 dígitos.",
+    };
+    let ok = true;
+    Object.entries(errors).forEach(([id, message]) => {
+      $("#e-" + id).textContent = message;
+      if (message) ok = false;
+    });
+    return ok;
+  };
   refreshInstallments();
   refreshMethod();
   $("#paymentForm").addEventListener("submit", (event) => {
@@ -510,6 +558,7 @@ if (document.body.dataset.page === "payment") {
       $("#e-geral").textContent = "Escolha uma data e um horário na agenda.";
       valid = false;
     } else $("#e-geral").textContent = "";
+    if (valid && paymentMethod() !== "pix" && !cardValid()) valid = false;
     if (!valid) return;
     const method = paymentMethod();
     const count = Number(installmentSelect?.value || 1);
