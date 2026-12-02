@@ -18,6 +18,8 @@ Início → Serviços → Agenda → Resumo → Dados de contato → Pagamento �
 
 ## Publicação
 
-O projeto está preparado para publicação na Vercel. Para usar com clientes, conecte primeiro um serviço seguro de autenticação, disponibilidade de horários, armazenamento dos agendamentos e processamento de pagamentos. Não solicite dados de cartão nesta versão.
+Site publicado na Vercel: [nutri-laranjeira.vercel.app](https://nutri-laranjeira.vercel.app).
+
+Para usar com clientes, conecte primeiro um serviço seguro de autenticação, disponibilidade de horários, armazenamento dos agendamentos e processamento de pagamentos. Não solicite dados de cartão nesta versão.
 
 O cadastro atual é uma demonstração: as contas ficam salvas no navegador em que foram criadas e não são sincronizadas entre dispositivos.
