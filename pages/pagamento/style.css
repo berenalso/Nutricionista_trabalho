@@ -1029,6 +1029,7 @@ nav a.active {
   }
 }
 #pixBox[hidden],
-#cardBox[hidden] {
+#cardBox[hidden],
+#parcelaBox[hidden] {
   display: none;
 }
