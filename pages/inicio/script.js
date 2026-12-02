@@ -184,45 +184,36 @@ function serviceNames() {
   );
 }
 
-const menuButton = $("#menuBtn"),
-  nav = $("#nav");
-if (menuButton && nav)
-  menuButton.addEventListener("click", () => {
-    const opened = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(opened));
-    menuButton.setAttribute(
-      "aria-label",
-      opened ? "Fechar menu" : "Abrir menu",
-    );
-  });
-if (nav)
+const menuButton = $("#menuBtn");
+const nav = $("#nav");
+const setMenuOpen = (opened) => {
+  if (!menuButton || !nav) return;
+  nav.classList.toggle("open", opened);
+  menuButton.setAttribute("aria-expanded", String(opened));
+  menuButton.setAttribute("aria-label", opened ? "Fechar menu" : "Abrir menu");
+};
+if (menuButton && nav) {
+  menuButton.addEventListener("click", () =>
+    setMenuOpen(!nav.classList.contains("open")),
+  );
   nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) nav.classList.remove("open");
+    if (event.target.closest("a")) setMenuOpen(false);
   });
-updateBadge();
-
-/* Home search: send the selected filters to the service list. */
-if (document.body.dataset.page === "home") {
-  let modality = "Todos";
-  document.querySelectorAll(".mode-option").forEach((button) => {
-    button.addEventListener("click", () => {
-      modality = button.dataset.mode;
-      document.querySelectorAll(".mode-option").forEach((option) => {
-        option.classList.toggle("active", option === button);
-        option.setAttribute("aria-pressed", String(option === button));
-      });
-    });
+  document.addEventListener("click", (event) => {
+    if (
+      nav.classList.contains("open") &&
+      !nav.contains(event.target) &&
+      !menuButton.contains(event.target)
+    ) setMenuOpen(false);
   });
-  $("#homeSearch").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const params = new URLSearchParams();
-    const query = $("#homeSearchQuery").value.trim();
-    if (query) params.set("q", query);
-    if (modality !== "Todos") params.set("mod", modality);
-    const suffix = params.toString();
-    location.href = `../servicos/index.html${suffix ? `?${suffix}` : ""}`;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
   });
 }
+updateBadge();
 
 /* Services page */
 if (document.body.dataset.page === "services") {

@@ -28,9 +28,11 @@
         id="menuBtn"
         type="button"
         aria-label="Abrir menu"
+        aria-controls="nav"
         aria-expanded="false"
       >
         <span class="menu-icon" aria-hidden="true"></span>
+        <span class="menu-label">Menu</span>
       </button>
       <nav id="nav" aria-label="Navegação principal">
         <a class="active" aria-current="page" href="../inicio/index.html"
@@ -60,51 +62,6 @@
               <span>Plano feito para seus objetivos</span>
             </div>
           </div>
-          <form class="search-panel" id="homeSearch">
-            <h2>Encontre seu atendimento</h2>
-            <p>
-              Escolha a modalidade e encontre o atendimento ideal para você.
-            </p>
-            <div class="search-modes" role="group" aria-label="Modalidade">
-              <button
-                class="mode-option active"
-                type="button"
-                data-mode="Todos"
-                aria-pressed="true"
-              >
-                Todas
-              </button>
-              <button
-                class="mode-option"
-                type="button"
-                data-mode="Presencial"
-                aria-pressed="false"
-              >
-                No consultório
-              </button>
-              <button
-                class="mode-option"
-                type="button"
-                data-mode="Online"
-                aria-pressed="false"
-              >
-                Online
-              </button>
-            </div>
-            <label for="homeSearchQuery">O que você procura?</label>
-            <input
-              id="homeSearchQuery"
-              type="search"
-              placeholder="Ex.: consulta, esportiva, acompanhamento"
-              autocomplete="off"
-            />
-            <button class="btn search-submit" type="submit">
-              Buscar atendimentos
-            </button>
-            <p class="search-note">
-              Encontre o formato de atendimento que funciona para você.
-            </p>
-          </form>
         </div>
       </section>
       <section class="wrap popular-section">
@@ -116,16 +73,16 @@
           <a href="../servicos/index.html">Ver todos os serviços →</a>
         </div>
         <div class="popular-links">
-          <a href="../servicos/index.html?q=consulta"
+          <a href="../servicos/index.html"
             ><span>01</span>Consultas</a
           >
-          <a href="../servicos/index.html?q=acompanhamento"
+          <a href="../servicos/index.html"
             ><span>02</span>Acompanhamento</a
           >
-          <a href="../servicos/index.html?q=esportiva"
+          <a href="../servicos/index.html"
             ><span>03</span>Nutrição esportiva</a
           >
-          <a href="../servicos/index.html?q=bioimpedância"
+          <a href="../servicos/index.html"
             ><span>04</span>Avaliações</a
           >
         </div>

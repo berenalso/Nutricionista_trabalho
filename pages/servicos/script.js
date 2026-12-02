@@ -184,21 +184,35 @@ function serviceNames() {
   );
 }
 
-const menuButton = $("#menuBtn"),
-  nav = $("#nav");
-if (menuButton && nav)
-  menuButton.addEventListener("click", () => {
-    const opened = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(opened));
-    menuButton.setAttribute(
-      "aria-label",
-      opened ? "Fechar menu" : "Abrir menu",
-    );
-  });
-if (nav)
+const menuButton = $("#menuBtn");
+const nav = $("#nav");
+const setMenuOpen = (opened) => {
+  if (!menuButton || !nav) return;
+  nav.classList.toggle("open", opened);
+  menuButton.setAttribute("aria-expanded", String(opened));
+  menuButton.setAttribute("aria-label", opened ? "Fechar menu" : "Abrir menu");
+};
+if (menuButton && nav) {
+  menuButton.addEventListener("click", () =>
+    setMenuOpen(!nav.classList.contains("open")),
+  );
   nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) nav.classList.remove("open");
+    if (event.target.closest("a")) setMenuOpen(false);
   });
+  document.addEventListener("click", (event) => {
+    if (
+      nav.classList.contains("open") &&
+      !nav.contains(event.target) &&
+      !menuButton.contains(event.target)
+    ) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+}
 updateBadge();
 
 /* Services page */

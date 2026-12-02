@@ -6,14 +6,30 @@ const menuButton = document.querySelector("#menuBtn");
 const nav = document.querySelector("#nav");
 const badge = document.querySelector("#badge");
 
-menuButton.addEventListener("click", () => {
-  const opened = nav.classList.toggle("open");
+const setMenuOpen = (opened) => {
+  nav.classList.toggle("open", opened);
   menuButton.setAttribute("aria-expanded", String(opened));
   menuButton.setAttribute("aria-label", opened ? "Fechar menu" : "Abrir menu");
-});
+};
 
+menuButton.addEventListener("click", () =>
+  setMenuOpen(!nav.classList.contains("open")),
+);
 nav.addEventListener("click", (event) => {
-  if (event.target.closest("a")) nav.classList.remove("open");
+  if (event.target.closest("a")) setMenuOpen(false);
+});
+document.addEventListener("click", (event) => {
+  if (
+    nav.classList.contains("open") &&
+    !nav.contains(event.target) &&
+    !menuButton.contains(event.target)
+  ) setMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
 });
 
 try {
