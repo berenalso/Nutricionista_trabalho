@@ -174,7 +174,7 @@ function totalValues() {
       (SERVICOS.find((service) => service.id === Number(id))?.preco || 0) * qty,
     0,
   );
-  const discount = state.cupom ? subtotal * 0.1 : 0;
+  const discount = state.cupom ? subtotal * 0.3214 : 0;
   return { subtotal, discount, total: subtotal - discount };
 }
 function serviceNames() {
@@ -357,7 +357,7 @@ if (document.body.dataset.page === "summary") {
         ? `Data e horário: ${brDate(state.data)} às ${state.hora}`
         : "Escolha uma data e um horário na agenda.";
     $("#cupomMsg").textContent = state.cupom
-      ? "Cupom NOTA95 aplicado: 10% de desconto."
+      ? "Cupom NOTA95 aplicado: 32,14% de desconto."
       : "";
     updateBadge();
   };
