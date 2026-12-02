@@ -190,12 +190,6 @@ nav a:hover {
   list-style: none;
   padding: 0;
 }
-.ticks li::before {
-  content: "✓ ";
-  color: var(--laranja-forte);
-  font-weight: 700;
-}
-
 /* Chips e cards */
 .chips {
   display: flex;
@@ -458,20 +452,6 @@ select {
   display: grid;
   gap: 10px;
   justify-items: start;
-}
-.qr {
-  width: 140px;
-  height: 140px;
-  display: grid;
-  grid-template-columns: repeat(14, 1fr);
-  border: 8px solid #fff;
-  outline: 1px solid var(--linha);
-}
-.qr i {
-  background: var(--tinta);
-}
-.qr i.w {
-  background: #fff;
 }
 code {
   word-break: break-all;
@@ -876,12 +856,6 @@ body.page-agenda .page-hero {
   align-items: center;
   gap: 9px;
   letter-spacing: 0;
-}
-.brand-mark,
-.brand-mark svg {
-  display: block;
-  width: 38px;
-  height: 38px;
 }
 .brand-copy {
   display: grid;

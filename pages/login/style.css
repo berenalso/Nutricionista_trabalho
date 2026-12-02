@@ -51,15 +51,6 @@ a {
     serif;
   text-decoration: none;
 }
-.brand-mark {
-  width: 38px;
-  height: 38px;
-}
-.brand-mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .brand-copy {
   display: grid;
 }
@@ -121,10 +112,7 @@ h1 {
   font-family: "Fraunces", Georgia, serif;
   font-size: 1.05rem;
 }
-.note-mark {
-  color: var(--laranja-forte);
-  font-size: 1.5rem;
-}
+
 .login-card {
   padding: clamp(26px, 4vw, 38px);
   background: var(--papel);

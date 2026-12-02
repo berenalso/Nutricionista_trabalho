@@ -6,7 +6,6 @@ document.body.classList.add("page-dados");
 const SERVICOS = [
   {
     id: 1,
-    ico: "🥗",
     titulo: "Consulta Avulsa",
     cat: "Consultas",
     mod: "Presencial",
@@ -20,7 +19,6 @@ const SERVICOS = [
   },
   {
     id: 2,
-    ico: "💻",
     titulo: "Consulta Online",
     cat: "Consultas",
     mod: "Online",
@@ -34,7 +32,6 @@ const SERVICOS = [
   },
   {
     id: 3,
-    ico: "📅",
     titulo: "Acompanhamento Trimestral",
     cat: "Planos",
     mod: "Online",
@@ -48,7 +45,6 @@ const SERVICOS = [
   },
   {
     id: 4,
-    ico: "🤝",
     titulo: "Acompanhamento Presencial",
     cat: "Planos",
     mod: "Presencial",
@@ -62,7 +58,6 @@ const SERVICOS = [
   },
   {
     id: 5,
-    ico: "🏃",
     titulo: "Nutrição Esportiva",
     cat: "Especialidades",
     mod: "Presencial",
@@ -76,7 +71,6 @@ const SERVICOS = [
   },
   {
     id: 6,
-    ico: "📊",
     titulo: "Bioimpedância",
     cat: "Avaliações",
     mod: "Presencial",
@@ -217,7 +211,7 @@ if (document.body.dataset.page === "services") {
     )
       .map(
         (service) => `
-      <article class="card"><span class="ico" aria-hidden="true">${service.ico}</span>
+      <article class="card">
         <div class="tags"><span class="tag">${service.cat}</span><span class="tag ${service.mod === "Online" ? "online" : ""}">${service.mod}</span></div>
         <h2>${service.titulo}</h2><p>${service.desc}</p><span class="price">${brl(service.preco)}</span>
         <div class="row-btn"><button class="btn ghost" data-details="${service.id}">Detalhes</button><button class="btn" data-add="${service.id}">Adicionar</button></div></article>`,
@@ -248,7 +242,7 @@ if (document.body.dataset.page === "services") {
       toast("Adicionado ao agendamento");
     } else {
       $("#mBody").innerHTML =
-        `<h2 id="mTitle">${service.ico} ${service.titulo}</h2><div class="tags"><span class="tag">${service.cat}</span><span class="tag">${service.mod}</span></div><p>${service.desc}</p><ul>${service.det.map((detail) => `<li>${detail}</li>`).join("")}</ul><p class="price">${brl(service.preco)}</p><button class="btn" id="modalAdd">Adicionar ao agendamento</button>`;
+        `<h2 id="mTitle">${service.titulo}</h2><div class="tags"><span class="tag">${service.cat}</span><span class="tag">${service.mod}</span></div><p>${service.desc}</p><ul>${service.det.map((detail) => `<li>${detail}</li>`).join("")}</ul><p class="price">${brl(service.preco)}</p><button class="btn" id="modalAdd">Adicionar ao agendamento</button>`;
       $("#modalAdd").onclick = () => {
         state.itens[service.id] = (state.itens[service.id] || 0) + 1;
         saveState();
