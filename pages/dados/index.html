@@ -49,6 +49,19 @@
       </section>
       <section class="wrap form-wrap">
         <form class="panel" id="patientForm" novalidate>
+          <section class="patient-slot" aria-labelledby="patientSlotTitle">
+            <div>
+              <h2 id="patientSlotTitle">Data e horário</h2>
+              <p class="muted" id="patientSlot" aria-live="polite"></p>
+            </div>
+            <a
+              class="btn ghost"
+              id="chooseSlot"
+              href="../agenda/index.html?return=patient"
+            >
+              Selecionar data e horário
+            </a>
+          </section>
           <label
             >Nome completo<input
               id="nome"

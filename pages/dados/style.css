@@ -693,6 +693,28 @@ footer {
 .form-wrap form {
   padding: 28px;
 }
+.patient-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: #fff9f1;
+}
+.patient-slot h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+.patient-slot p {
+  margin: 0;
+}
+.patient-slot .btn {
+  flex: 0 0 auto;
+  margin: 0;
+}
 .payment-layout {
   display: grid;
   grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
@@ -737,6 +759,14 @@ nav a.active {
   font-weight: 700;
 }
 @media (max-width: 760px) {
+  .patient-slot {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .patient-slot .btn {
+    width: 100%;
+    text-align: center;
+  }
   .steps,
   .about-page,
   .payment-layout {

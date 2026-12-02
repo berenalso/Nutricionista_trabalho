@@ -388,6 +388,25 @@ if (document.body.dataset.page === "summary") {
 if (document.body.dataset.page === "patient") {
   const patientForm = $("#patientForm"),
     fields = ["nome", "cpf", "contato", "objetivo"];
+  const patientSlot = $("#patientSlot");
+  const chooseSlot = $("#chooseSlot");
+  const hasSelectedSlot = Boolean(state.data && state.hora);
+  patientSlot.textContent = hasSelectedSlot
+    ? `Selecionado: ${brDate(state.data)} às ${state.hora}.`
+    : "Nenhum horário selecionado.";
+  chooseSlot.textContent = hasSelectedSlot
+    ? "Alterar horário"
+    : "Selecionar data e horário";
+  chooseSlot.addEventListener("click", () => {
+    const draft = Object.fromEntries(
+      fields.map((id) => [id, $("#" + id).value.trim()]),
+    );
+    try {
+      sessionStorage.setItem(KEY_PACIENTE, JSON.stringify(draft));
+    } catch {
+      /* armazenamento opcional */
+    }
+  });
   const storedPatient = (() => {
     try {
       return JSON.parse(sessionStorage.getItem(KEY_PACIENTE) || "{}");

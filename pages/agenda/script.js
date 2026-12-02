@@ -292,6 +292,11 @@ function slotIsBusy(date, time) {
   return checksum % 3 === 0 || booked.includes(`${date}|${time}`);
 }
 if (document.body.dataset.page === "agenda") {
+  const continueLink = $("#continueFromAgenda");
+  if (new URLSearchParams(location.search).get("return") === "patient") {
+    continueLink.href = "../dados/index.html";
+    continueLink.textContent = "Continuar para seus dados";
+  }
   const datesElement = $("#dates"),
     timesElement = $("#times"),
     timesWindow = $("#timesWindow"),
