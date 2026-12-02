@@ -384,7 +384,7 @@ if (document.body.dataset.page === "summary") {
         ? `Data e horário: ${brDate(state.data)} às ${state.hora}`
         : "Escolha uma data e um horário na agenda.";
     $("#cupomMsg").textContent = state.cupom
-      ? "Cupom PRIMEIRA10 aplicado: 10% de desconto."
+      ? "Cupom NOTA95 aplicado: 10% de desconto."
       : "";
     updateBadge();
   };
@@ -401,7 +401,7 @@ if (document.body.dataset.page === "summary") {
     drawSummary();
   });
   $("#applyCoupon").addEventListener("click", () => {
-    state.cupom = $("#cupom").value.trim().toUpperCase() === "PRIMEIRA10";
+    state.cupom = $("#cupom").value.trim().toUpperCase() === "NOTA95";
     saveState();
     drawSummary();
     if (!state.cupom)
